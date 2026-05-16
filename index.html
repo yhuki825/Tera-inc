@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="株式会社Teraは、愛媛県宇和島市を拠点に、美容・健康・話し方を融合したトータルコンディショニングを提供するサロンです。">
+  <title>株式会社Tera | Total Conditioning Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-ink: #25211c;
+      --color-text: #514b44;
+      --color-muted: #82776d;
+      --color-light: #f7f3ee;
+      --color-cream: #fffaf2;
+      --color-white: #ffffff;
+      --color-gold: #b98b48;
+      --color-gold-dark: #8c6634;
+      --color-olive: #60684e;
+      --color-line: rgba(37, 33, 28, 0.12);
+      --shadow-soft: 0 28px 70px rgba(61, 49, 37, 0.13);
+      --shadow-card: 0 18px 48px rgba(61, 49, 37, 0.10);
+      --radius-large: 34px;
+      --radius-medium: 22px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top left, rgba(185, 139, 72, 0.12), transparent 34rem),
+        linear-gradient(180deg, var(--color-cream) 0%, #fbf8f3 44%, var(--color-light) 100%);
+      font-family: "Noto Sans JP", sans-serif;
+      line-height: 1.9;
+      letter-spacing: 0.035em;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+      background-image:
+        linear-gradient(rgba(37, 33, 28, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 33, 28, 0.035) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), transparent 72%);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      width: min(calc(100% - 40px), 1220px);
+      margin-inline: auto;
+      padding: 14px 18px 14px 22px;
+      background: rgba(255, 250, 242, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      box-shadow: 0 18px 48px rgba(54, 42, 30, 0.12);
+      backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--color-ink);
+      font-family: "Marcellus", serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.16em;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      color: var(--color-white);
+      background: linear-gradient(135deg, var(--color-gold), var(--color-olive));
+      border-radius: 50%;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      box-shadow: 0 12px 26px rgba(185, 139, 72, 0.22);
+    }
+
+    .brand-subtitle {
+      display: block;
+      margin-top: 5px;
+      color: var(--color-muted);
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-list a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      color: var(--color-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-list a:hover {
+      color: var(--color-gold-dark);
+      background: rgba(185, 139, 72, 0.10);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      padding: 154px 0 86px;
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(29, 25, 22, 0.78) 0%, rgba(29, 25, 22, 0.49) 42%, rgba(29, 25, 22, 0.08) 100%),
+        url("https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=85&w=2200") center / cover;
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -13vw;
+      bottom: -30vh;
+      z-index: -1;
+      width: 58vw;
+      height: 58vw;
+      min-width: 520px;
+      min-height: 520px;
+      content: "";
+      background: radial-gradient(circle, rgba(185, 139, 72, 0.42), transparent 64%);
+      filter: blur(10px);
+    }
+
+    .hero-content {
+      max-width: 790px;
+      color: var(--color-white);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      color: rgba(255, 255, 255, 0.84);
+      font-family: "Marcellus", serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      display: inline-block;
+      width: 46px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(2rem, 6vw, 5rem);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.05em;
+      text-wrap: balance;
+      text-shadow: 0 18px 52px rgba(0, 0, 0, 0.34);
+    }
+
+    .hero-lead {
+      max-width: 700px;
+      margin: 28px 0 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 2.05;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-top: 42px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 28px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .button-primary {
+      color: var(--color-ink);
+      background: linear-gradient(135deg, #ffffff, #ead8bd);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+    }
+
+    .button-primary:hover,
+    .button-outline:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      color: var(--color-white);
+      border: 1px solid rgba(255, 255, 255, 0.46);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-panel {
+      position: absolute;
+      right: max(20px, calc((100vw - var(--max-width)) / 2));
+      bottom: 58px;
+      width: min(380px, calc(100% - 40px));
+      padding: 24px;
+      color: var(--color-white);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-panel-title {
+      margin: 0 0 8px;
+      font-family: "Marcellus", serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-panel p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.86rem;
+      line-height: 1.85;
+    }
+
+    .section {
+      padding: 118px 0;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.46 fr) minmax(0, 1fr);
+      gap: 64px;
+      align-items: end;
+      margin-bottom: 58px;
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 14px;
+      color: var(--color-gold-dark);
+      font-family: "Marcellus", serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--color-ink);
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      text-wrap: balance;
+    }
+
+    .section-description {
+      margin: 0;
+      color: var(--color-muted);
+      font-size: 1rem;
+      line-height: 2.05;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .image-card {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      border-radius: var(--radius-large);
+      box-shadow: var(--shadow-soft);
+      isolation: isolate;
+    }
+
+    .image-card::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(180deg, transparent 50%, rgba(37, 33, 28, 0.42));
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .concept-copy {
+      padding: 34px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-large);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(14px);
+    }
+
+    .concept-copy h3 {
+      margin: 0 0 18px;
+      color: var(--color-ink);
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.45;
+    }
+
+    .concept-copy p {
+      margin: 0;
+      color: var(--color-text);
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 14px;
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      padding: 16px 18px;
+      background: rgba(247, 243, 238, 0.78);
+      border: 1px solid var(--color-line);
+      border-radius: 18px;
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+
+    .feature-list li::before {
+      flex: 0 0 auto;
+      width: 8px;
+      height: 8px;
+      margin-top: 0.8em;
+      content: "";
+      background: var(--color-gold);
+      border-radius: 50%;
+      box-shadow: 0 0 0 6px rgba(185, 139, 72, 0.13);
+    }
+
+    .services {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(238, 230, 218, 0.62));
+    }
+
+    .services::before {
+      position: absolute;
+      top: 62px;
+      right: -120px;
+      width: 360px;
+      height: 360px;
+      content: "";
+      background: radial-gradient(circle, rgba(185, 139, 72, 0.20), transparent 68%);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 520px;
+      padding: 24px;
+      color: var(--color-white);
+      background: var(--color-ink);
+      border-radius: var(--radius-large);
+      box-shadow: var(--shadow-card);
+      isolation: isolate;
+    }
+
+    .service-card::before,
+    .service-card::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      transition: opacity 0.35s ease, transform 0.7s ease;
+    }
+
+    .service-card::before {
+      z-index: -2;
+      background: var(--service-image) center / cover;
+    }
+
+    .service-card::after {
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(25, 22, 19, 0.16) 0%, rgba(25, 22, 19, 0.72) 55%, rgba(25, 22, 19, 0.92) 100%);
+    }
+
+    .service-card:hover::before {
+      transform: scale(1.07);
+    }
+
+    .service-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 472px;
+    }
+
+    .service-number {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      color: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 50%;
+      font-family: "Marcellus", serif;
+      letter-spacing: 0.08em;
+      backdrop-filter: blur(10px);
+    }
+
+    .service-title {
+      margin: 0 0 16px;
+      font-family: "Noto Serif JP", serif;
+      font-size: 1.6rem;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+    }
+
+    .service-title span {
+      display: block;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.72);
+      font-family: "Marcellus", serif;
+      font-size: 0.83rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.93rem;
+      line-height: 1.95;
+    }
+
+    .profile-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 46px;
+      padding: clamp(32px, 6vw, 62px);
+      color: var(--color-white);
+      background:
+        radial-gradient(circle at top right, rgba(185, 139, 72, 0.22), transparent 30rem),
+        linear-gradient(135deg, #29241f, #4b463a 58%, #60684e);
+      border-radius: var(--radius-large);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .profile-label {
+      display: inline-flex;
+      margin-bottom: 22px;
+      color: #e5c99f;
+      font-family: "Marcellus", serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    .profile-box h2 {
+      margin: 0;
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.38;
+      letter-spacing: 0.06em;
+    }
+
+    .profile-name {
+      margin: 0 0 18px;
+      color: var(--color-white);
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .profile-name span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.64);
+      font-family: "Marcellus", serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .profile-role {
+      display: inline-flex;
+      margin: 0 0 26px;
+      padding: 8px 14px;
+      color: #f2d8ae;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .profile-text {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.98rem;
+      line-height: 2.08;
+    }
+
+    .quote {
+      margin: 34px 0 0;
+      padding-left: 22px;
+      color: rgba(255, 255, 255, 0.78);
+      border-left: 1px solid rgba(242, 216, 174, 0.54);
+      font-family: "Noto Serif JP", serif;
+      font-size: 1.15rem;
+      line-height: 1.9;
+    }
+
+    .access {
+      padding-top: 0;
+    }
+
+    .access-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      overflow: hidden;
+      background: var(--color-white);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: var(--radius-large);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .access-info {
+      padding: clamp(34px, 6vw, 60px);
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0;
+      margin-top: 34px;
+      border-top: 1px solid var(--color-line);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--color-line);
+    }
+
+    .info-label {
+      color: var(--color-gold-dark);
+      font-family: "Marcellus", serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .info-value {
+      margin: 0;
+      color: var(--color-ink);
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .info-value small {
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .business-list {
+      margin: 0;
+      padding-left: 1.1em;
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+
+    .map-panel {
+      position: relative;
+      display: grid;
+      min-height: 560px;
+      place-items: center;
+      overflow: hidden;
+      color: var(--color-white);
+      background:
+        linear-gradient(135deg, rgba(37, 33, 28, 0.78), rgba(96, 104, 78, 0.68)),
+        url("https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&q=80&w=1400") center / cover;
+    }
+
+    .map-panel::before {
+      position: absolute;
+      inset: 32px;
+      content: "";
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 28px;
+    }
+
+    .map-content {
+      position: relative;
+      max-width: 360px;
+      padding: 34px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+    }
+
+    .map-pin {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      place-items: center;
+      color: var(--color-ink);
+      background: linear-gradient(135deg, #ffffff, #e8c995);
+      border-radius: 50% 50% 50% 8px;
+      transform: rotate(-45deg);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+    }
+
+    .map-pin span {
+      font-family: "Marcellus", serif;
+      transform: rotate(45deg);
+    }
+
+    .map-content h3 {
+      margin: 0 0 10px;
+      font-family: "Marcellus", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .map-content p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.9rem;
+      line-height: 1.85;
+    }
+
+    .site-footer {
+      padding: 44px 0;
+      color: rgba(255, 255, 255, 0.54);
+      background: #25211c;
+      text-align: center;
+    }
+
+    .footer-logo {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--color-white);
+      font-family: "Marcellus", serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.18em;
+    }
+
+    .copyright {
+      margin: 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+    }
+
+    .fade-up {
+      animation: fadeUp 0.9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .site-header {
+        top: 12px;
+      }
+
+      .header-inner {
+        border-radius: 26px;
+        align-items: flex-start;
+      }
+
+      .nav-list {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 142px 0 64px;
+      }
+
+      .hero::before {
+        background:
+          linear-gradient(180deg, rgba(29, 25, 22, 0.78) 0%, rgba(29, 25, 22, 0.45) 100%),
+          url("https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=85&w=1600") center / cover;
+      }
+
+      .hero-panel {
+        position: static;
+        width: 100%;
+        margin-top: 44px;
+      }
+
+      .section {
+        padding: 88px 0;
+      }
+
+      .section-header,
+      .concept-grid,
+      .profile-box,
+      .access-card {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        gap: 20px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        min-height: 430px;
+      }
+
+      .service-content {
+        min-height: 382px;
+      }
+
+      .map-panel {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        letter-spacing: 0.02em;
+      }
+
+      .container,
+      .header-inner {
+        width: min(calc(100% - 28px), var(--max-width));
+      }
+
+      .header-inner {
+        padding: 12px 14px;
+      }
+
+      .brand {
+        gap: 10px;
+        font-size: 1.2rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand-subtitle {
+        font-size: 0.52rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.25rem, 13vw, 3.7rem);
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .concept-copy,
+      .access-info,
+      .map-content {
+        padding: 26px;
+      }
+
+      .image-card,
+      .image-card img {
+        min-height: 360px;
+      }
+
+      .profile-box {
+        padding: 30px 24px;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="サイトヘッダー">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="株式会社Tera トップへ">
+        <span class="brand-mark">T</span>
+        <span>
+          TERA
+          <span class="brand-subtitle">Conditioning Salon</span>
+        </span>
+      </a>
+      <nav aria-label="グローバルナビゲーション">
+        <ul class="nav-list">
+          <li><a href="#concept">Concept</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#access">Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="メインビジュアル">
+      <div class="container">
+        <div class="hero-content fade-up">
+          <span class="eyebrow">Total Conditioning</span>
+          <h1 class="hero-title">心と身体、<br>そして言葉を整える</h1>
+          <p class="hero-lead">
+            美容・健康・表現力をひとつの流れとして捉え、
+            本来の自分らしさと最高のパフォーマンスを引き出す、
+            宇和島発のトータルコンディショニングサロンです。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#services">サービスを見る</a>
+            <a class="button button-outline" href="#access">所在地を確認する</a>
+          </div>
+        </div>
+        <aside class="hero-panel fade-up" aria-label="サロンの特徴">
+          <h2 class="hero-panel-title">Beauty / Health / Speaking</h2>
+          <p>
+            身体の巡り、姿勢、声、伝え方までを丁寧に整え、
+            自信に満ちた毎日へ導きます。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="concept" class="section" aria-labelledby="concept-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Concept</span>
+            <h2 id="concept-title" class="section-title">整えることは、<br>自分らしく輝くための準備</h2>
+          </div>
+          <p class="section-description">
+            私たちは、単なる癒やしや一時的な変化にとどまらず、
+            心身の状態と表現力が調和した「その人らしい美しさ」を大切にしています。<br>
+            落ち着いた環境で、一人ひとりの悩みに寄り添いながら、
+            無理なく続けられるコンディショニングをご提案します。
+          </p>
+        </div>
+
+        <div class="concept-grid">
+          <figure class="image-card" aria-label="コンディショニングサロンのイメージ">
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&q=85&w=1300" alt="穏やかな空間で身体を整える施術イメージ">
+          </figure>
+          <div class="concept-copy">
+            <h3>身体、肌、声。<br>すべてはつながっています。</h3>
+            <p>
+              身体のコンディションを整えることは、外見の印象や声の出し方、
+              立ち居振る舞いにまで自然な変化をもたらします。
+              株式会社Teraでは、健康・美容・話し方を分断せず、
+              お客様の目的に合わせて総合的にサポートします。
+            </p>
+            <ul class="feature-list">
+              <li>理学的な視点を活かした身体づくり</li>
+              <li>内面からの美しさを目指す美容ケア</li>
+              <li>印象を高める声とコミュニケーション</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Services</span>
+            <h2 id="services-title" class="section-title">目的に合わせて選べる、3つのコンディショニング</h2>
+          </div>
+          <p class="section-description">
+            健康、美容、話し方の各領域から、現在の状態や理想の姿に合わせてアプローチします。<br>
+            それぞれを組み合わせることで、印象とパフォーマンスの両面から変化を支えます。
+          </p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card" style="--service-image: url('https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=85&w=1000');">
+            <span class="service-number">01</span>
+            <div class="service-content">
+              <h3 class="service-title"><span>Health</span>健康コンディショニング</h3>
+              <p>
+                身体の不調や姿勢の乱れに向き合い、柔軟性や筋バランスを整えます。
+                疲れにくく、動きやすい健やかな身体づくりをサポートします。
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="--service-image: url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&q=85&w=1000');">
+            <span class="service-number">02</span>
+            <div class="service-content">
+              <h3 class="service-title"><span>Beauty</span>美容コンディショニング</h3>
+              <p>
+                肌や身体の巡りを整え、内面からの透明感を引き出すケアを行います。
+                自然体で美しく見えるよう、継続しやすい美容習慣へ導きます。
+              </p>
+            </div>
+          </article>
+
+          <article class="service-card" style="--service-image: url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&q=85&w=1000');">
+            <span class="service-number">03</span>
+            <div class="service-content">
+              <h3 class="service-title"><span>Speaking</span>話し方・表現力</h3>
+              <p>
+                呼吸、発声、言葉の選び方を整え、第一印象を高める表現力を育てます。
+                ビジネスや日常で伝わる声とコミュニケーションを身につけます。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="section" aria-labelledby="profile-title">
+      <div class="container">
+        <div class="profile-box">
+          <div>
+            <span class="profile-label">Representative</span>
+            <h2 id="profile-title">整った状態から、<br>最高の一歩が始まる</h2>
+            <p class="quote">
+              最高のパフォーマンスは、心身と言葉が調和した状態から生まれます。
+            </p>
+          </div>
+          <div>
+            <p class="profile-name">
+              寺本 勲
+              <span>Isao Teramoto</span>
+            </p>
+            <p class="profile-role">株式会社Tera 代表取締役</p>
+            <p class="profile-text">
+              長年にわたり健康と美の相関関係を追求。
+              身体のメカニズムを知り尽くした視点から、話し方という「表出」までを
+              トータルでコーディネートする独自のメソッドを確立しました。
+              宇和島を拠点に、経営者から個人まで幅広い方へ、
+              本来の魅力を引き出すコンディショニングを提供しています。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="access" class="section access" aria-labelledby="access-title">
+      <div class="container">
+        <div class="access-card">
+          <div class="access-info">
+            <span class="section-kicker">Information</span>
+            <h2 id="access-title" class="section-title">Company & Access</h2>
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-label">Company</span>
+                <p class="info-value">株式会社Tera</p>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Address</span>
+                <p class="info-value">
+                  〒798-0064<br>
+                  愛媛県宇和島市佐伯町1-2-33<br>
+                  <small>1-2-33 Saekicho, Uwajima, Ehime</small>
+                </p>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Business</span>
+                <ul class="business-list">
+                  <li>コンディショニングサロン経営</li>
+                  <li>美容・健康コンサルティング</li>
+                  <li>話し方・コミュニケーション指導</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="map-panel" aria-label="所在地イメージ">
+            <div class="map-content">
+              <div class="map-pin" aria-hidden="true"><span>T</span></div>
+              <h3>Uwajima</h3>
+              <p>
+                穏やかな街の空気に包まれながら、
+                自分自身と丁寧に向き合う時間をお過ごしください。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-logo">TERA</span>
+      <p class="copyright">&copy; 2026 Tera Co., Ltd. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
